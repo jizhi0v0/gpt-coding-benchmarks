@@ -1,8 +1,24 @@
-# GPT-6.2 coding benchmarks
+# GPT coding benchmarks
 
-**GPT-6.3 follow-up · 中英双语后续实验**　[Service changes · 服务端](backend/) · [Browser implementation and review · 前端](frontend/)
+**日常开发先用 GPT-6.3 Astra Low，常规独立审查用 Medium，高风险改动直接用 High 审查。** 先把成功条件写成可验证的操作，再按尚未解决的问题选档。
 
-Each report separates its own task set and acceptance criteria. 各篇按独立任务集与验收口径统计。
+**Start with GPT-6.3 Astra Low for implementation. Use Medium for a fresh review and High for high-risk changes.** Define observable success before choosing a higher effort level.
+
+[2026-12-12 中英双语报告 · Results and guidance](2026-12-12/) · [133 runs · 逐次数据](2026-12-12/runs.csv) · [Backend · 服务端](backend/) · [Frontend · 前端](frontend/) · [GPT-6.2 baseline](#gpt-62-baseline)
+
+| 场景 · Situation | 建议 · Suggested workflow |
+|---|---|
+| 常规功能、修复、清晰的跨仓接入 · Bounded features, fixes and integrations | Low 单独实现并自测，按用户操作验收。Low implements and tests. Verify the user journey. |
+| 需求含糊 · Ambiguous brief | 先举例明确时点、身份、失败后状态。Specify timing, identity and expected state after failure. |
+| 契约冲突、难复现、旧调用方行为不同 · Conflicting contracts or elusive failures | Medium 梳理调用链、构造反例，再决定谁实现。Use Medium to isolate the conflict and produce a failing case. |
+| 常规审查 · Routine review | Medium 新会话，提供需求、差异和验证事实。Give a fresh Medium reviewer the brief, diff and verified facts. |
+| 权限、不可逆写入、事务、跨组件共享异步状态 · Authorization, irreversible writes, transactions or shared async state | 直接用 High 独立审查，复现后修复并回归。Go straight to High for review. Verify findings and retest fixes. |
+
+跨文件数量本身不决定升档。上表是实践建议，实验没有直接比较中途换档的收益。文件末尾保留原始基准，根目录两份 CSV 仅属于 GPT-6.2。
+
+Choose effort by uncertainty and consequences. File count alone is a poor guide. Switching effort mid-task was not tested. Both root CSVs belong to the historical study below.
+
+## GPT-6.2 baseline
 
 On a task that spanned a service and its browser editor, **Astra low and Astra medium each passed all six acceptance checks in three out of three independent runs**. Low averaged $2.92 per run and medium averaged $3.52. One run with Astra low supervising Sol high cost $2.99. The median solo low run cost $3.01, so these results support using low on this task but give little evidence of consistent savings over the supervised run.
 
@@ -62,7 +78,9 @@ For a future comparison, keep the starting code, prompt, fixtures, observation w
 
 The [implementation results](implementation.csv) list roles, cost coverage and check outcomes by run. A blank cell means no comparable observation was recorded. A failed check means the run did not meet that check's condition during its observation window. Receipt of audio bytes and actual browser playback are scored separately. The supervised run records the final build's cold start separately from its playback retests. The [review results](review.csv) list reference counts, exact matches, elapsed time and cost for each anonymized sample.
 
-## Open comparisons
+## Follow-up questions from the baseline
+
+The [December study](2026-12-12/) covers the first two comparisons and a partial generation comparison. The Sol effort comparison remains open.
 
 | Question | Matched comparison |
 |---|---|
