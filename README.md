@@ -1,5 +1,9 @@
 # GPT-6.2 coding benchmarks
 
+**GPT-6.3 follow-up · 中英双语后续实验**　[Service changes · 服务端](backend/) · [Browser implementation and review · 前端](frontend/)
+
+Each report separates its own task set and acceptance criteria. 各篇按独立任务集与验收口径统计。
+
 On a task that spanned a service and its browser editor, **Astra low and Astra medium each passed all six acceptance checks in three out of three independent runs**. Low averaged $2.92 per run and medium averaged $3.52. One run with Astra low supervising Sol high cost $2.99. The median solo low run cost $3.01, so these results support using low on this task but give little evidence of consistent savings over the supervised run.
 
 The benchmark covers 31 implementation runs and four read-only code reviews in one task family. Each configuration was run at most three times. Costs are API-equivalent USD estimates based on recorded input, cached input and output tokens. Implementation costs include self-testing by the agents listed for each group. External coordination and independent acceptance testing were metered separately. Subscription quota consumption was not measured.
